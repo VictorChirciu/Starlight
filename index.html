@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/scr/icons8-galaxy-64.png" />
+    <title>Galaxy MilkyWay</title>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="header">
+      <div class="logo">
+        <a href="#header"
+          ><img
+            id="logo"
+            src="scr/icons8-star-50.png"
+            alt="star--v1"
+        /></a>
+      </div>
+      <nav class="nav">
+        <a href="#header">Home</a>
+        <a href="#earth">Earth</a>
+        <a href="#contact">Contact</a>
+        <a href="#support">Support</a>
+      </nav>
+      <!-- Light mode switch -->
+      <div class="switch" id="switch">
+        <img
+          src="scr/icons8-sun-96.png"
+          id="sun"
+          height="60"
+          width="60"
+          alt="Sun"
+        />
+        <img
+          src="scr/icons8-moon-64.png"
+          class="moon"
+          height="60"
+          width="60"
+          alt="Moon"
+        />
+      </div>
+    </header>
+
+    <!-- Header section -->
+    <section class="header-section" id="header">
+      <a href="#"><h1 class="header-h1">Galaxy MilkyWay</h1></a>
+      <p class="header-p">
+        <b class="header-b">The Milky Way</b> is the galaxy that includes the
+        Solar System, with the name describing the galaxy's appearance from
+        Earth: a hazy band of light seen in the night sky formed from stars that
+        cannot be individually distinguished by the naked eye. The term Milky
+        Way is a translation of the Latin via lactea, from the Greek γαλαξίας
+        κύκλος (galaxías kýklos), meaning "milky circle". From Earth, the Milky
+        Way appears as a band because its disk-shaped structure is viewed from
+        within. Galileo Galilei first resolved the band of light into individual
+        stars with his telescope in 1610. Until the early 1920s, most
+        astronomers thought that the Milky Way contained all the stars in the
+        Universe.Following the 1920 Great Debate between the astronomers Harlow
+        Shapley and Heber Doust Curtis, observations by Edwin Hubble showed that
+        the Milky Way is just one of many galaxies. The Milky Way is a barred
+        spiral galaxy with a D25 isophotal diameter estimated at 26.8 ± 1.1
+        kiloparsecs (87,400 ± 3,600 light-years), but only about 1,000
+        light-years thick at the spiral arms (more at the bulge). Recent
+        simulations suggest that a dark matter area, also containing some
+        visible stars, may extend up to a diameter of almost 2 million
+        light-years (613 kpc). The Milky Way has several satellite galaxies and
+        is part of the Local Group of galaxies, which form part of the Virgo
+        Supercluster, which is itself a component of the Laniakea Supercluster.
+      </p>
+      <div class="btn">
+        <button class="btn header-btn"><a href="#">Learn More</a></button>
+      </div>
+      <div class="links">
+        <a href="#"
+          ><img
+            width="35"
+            height="35"
+            src="scr/facebook-new.png"
+            alt="facebook"
+        /></a>
+        <a href="#"
+          ><img
+            width="35"
+            height="35"
+            src="scr/twitter--v1.png"
+            alt="twitter"
+        /></a>
+        <a href="#"
+          ><img
+            width="35"
+            height="35"
+            src="scr/external-github.png"
+            alt="github"
+        /></a>
+      </div>
+    </section>
+
+    <!-- Earth section -->
+    <section class="earth-section">
+      <a href="#earth"><h1 class="earth-h1" id="earth">Earth</h1></a>
+      <div class="earth-img" id="earth-img">
+        <img src="scr/earth.png" width="40%" alt="earth" />
+      </div>
+      <p class="earth-p">
+        <b class="earth-b">Earth</b> is the third planet from the Sun and the
+        only astronomical object known to harbor life. This is enabled by Earth
+        being a water world, the only one in the Solar System sustaining liquid
+        surface water. Almost all of Earth's water is contained in its global
+        ocean, covering 70.8% of Earth's crust. The remaining 29.2% of Earth's
+        crust is land, most of which is located in the form of continental
+        landmasses within one hemisphere, Earth's land hemisphere. Most of
+        Earth's land is somewhat humid and covered by vegetation, while large
+        sheets of ice at Earth's polar deserts retain more water than Earth's
+        groundwater, lakes, rivers and atmospheric water combined. Earth's crust
+        consists of slowly moving tectonic plates, which interact to produce
+        mountain ranges, volcanoes, and earthquakes. Earth has a liquid outer
+        core that generates a magnetosphere capable of deflecting most of the
+        destructive solar winds and cosmic radiation.
+      </p>
+    </section>
+
+    <!-- Contact section -->
+    <section class="contact-section" id="contact">
+      <h1 class="contact-h1">Contact Us</h1>
+      <form action="">
+        <div class="container">
+          <label for="email" id="label-email"><b>Email</b></label>
+          <input
+            class="input-login input-sign-first"
+            type="email"
+            placeholder="Enter Email"
+            name="email"
+            required
+          />
+          <label for="psw" id="label-password"><b>Password</b></label>
+          <input
+            class="input-login input-sign-last"
+            type="password"
+            placeholder="Enter Password"
+            name="psw"
+            required
+          />
+        </div>
+        <div class="forgot-password">
+          <a href="#" class="forgot">Forgot Password?</a>
+        </div>
+        <div class="login-container">
+          <button type="submit" class="btn-login" id="btn-login">Login</button>
+        </div>
+        <span class="another"><h1 id="textOr">Or</h1></span>
+      </form>
+      <div class="login-container">
+        <button type="button" class="btn-login" id="btn-sign">Sign in</button>
+      </div>
+    </section>
+
+    <!-- Support section -->
+    <section class="support-section" id="support">
+      <div class="thanks">
+        <h1><center>THANK YOU</center></h1>
+      </div>
+      <span class="support-p"
+        ><p>
+          Thanks for watching. It's my first project, that please, don't critic
+          me strong. <span class="support-br"> If you want to support me </span>
+        </p></span
+      >
+      <div class="card">
+        <span class="card-number">0000 0000 0000 0000</span>
+        <span class="card-name">CHIRCIU VICTOR</span>
+      </div>
+    </section>
+
+    <script src="main.js"></script>
+  </body>
+</html>
