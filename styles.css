@@ -25,8 +25,22 @@ a {
   padding-right: 36rem;
   background-color: #22223b;
   padding-bottom: 15px;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease;
 }
+.header-scroll {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
 
+  background-color: rgba(34, 34, 59, 0.9);
+  backdrop-filter: blur(10px);
+
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
 .header-dark {
   background-color: #f2e9e4;
 }
@@ -291,7 +305,10 @@ a {
 .header-btn-dark a:active {
   color: #d9c7c3;
 }
-
+.header-btn-dark a::selection {
+  color: #e3d3ce;
+  background-color: #aa9698;
+}
 .links {
   display: flex;
   flex-direction: row;
@@ -351,7 +368,9 @@ a {
   border-radius: 50px;
   border: 5px dashed #151525;
 }
-
+.earth-img-dark img {
+  border: 5px dashed #a08b8c;
+}
 .reset-style {
   all: revert;
 }
@@ -496,7 +515,8 @@ input::placeholder {
   color: #f4ede8;
 }
 input::selection,
-#textOr::selection {
+#textOr::selection,
+.forgot::selection {
   background: #f4ede8;
   color: #2a2a3c;
 }
@@ -564,7 +584,7 @@ input:-webkit-autofill {
 .btn-sign-dark:hover {
   background-color: #bea5a4;
   color: #ebe3df;
-  transition-duration: 0.2s;
+  /* transition-duration: 0.2s; */
 }
 
 .another h1 {
@@ -609,13 +629,22 @@ input:-webkit-autofill {
 }
 .contact-h1::selection,
 #label-email::selection,
-#label-password::selection {
+#label-password::selection,
+#btn-login::selection,
+#btn-sign::selection {
   color: #f2e9e4;
   background-color: #22223b;
 }
+.ch-dark::selection,
+.label-dark b::selection,
+.btn-login-dark span::selection,
+.btn-sign-dark span::selection {
+  color: #e3d3ce;
+  background-color: #aa9698;
+}
 /* === SUPPORT SECTION STYLES === */
 .support-section {
-  min-height: 90vh;
+  min-height: 100vh !important;
   background-color: #4a4e69;
 }
 
@@ -660,7 +689,12 @@ input:-webkit-autofill {
   color: #f2e9e4;
   background-color: #22223b;
 }
-
+.thanks-dark::selection,
+.support-p-dark::selection,
+.support-br-dark::selection {
+  color: #e3d3ce;
+  background-color: #aa9698;
+}
 .card {
   display: flex;
   flex-direction: column;
@@ -921,7 +955,7 @@ input:-webkit-autofill {
   }
 
   .switch {
-    position: absolute; 
+    position: absolute;
     left: 75%;
     top: 1.2rem;
     transform: translateX(-50%);
@@ -1005,29 +1039,31 @@ input:-webkit-autofill {
 
   .input-sign-first,
   .input-sign-last {
-    padding: 10px 16px;
-    width: 90%;
     max-width: 500px;
     margin: 10px auto;
     display: block;
+    padding: 11px 16px;
+    font-size: 1rem;
+    width: 100%;
   }
 
   .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
   }
 
   label {
-    font-size: 1.2rem;
-    padding-top: 10px;
+    font-size: 1.3rem;
+    padding-top: 12px;
   }
 
   .sign {
-    transform: translateY(-100px);
+    transform: translateY(-85px);
+    margin-top: 5px;
   }
 
   .login {
-    transform: translateY(100px);
+    transform: translateY(85px);
   }
 
   .btn-login {
@@ -1081,16 +1117,9 @@ input:-webkit-autofill {
   .main-color,
   .logo {
     margin-left: 1cm;
-    margin-top: -4.5rem;
+    margin-top: -3.5rem;
   }
-  #sun {
-    /* margin-left: 4rem; */
-    margin-top: 7px;
-  }
-  .moon-after {
-    /* margin-left: 4rem; */
-    margin-top: 7px;
-  }
+
   .header {
     justify-content: flex-start;
     padding-right: 1rem;
@@ -1103,15 +1132,19 @@ input:-webkit-autofill {
   }
 
   .nav {
-    flex-direction: column;
-    margin-top: 0.5rem;
-    margin-left: 4rem;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    margin-left: 0;
+    gap: 0.5rem;
+    width: 50%;
   }
 
   .nav a {
-    font-size: 1rem;
-    padding: 6px;
-    margin: 3px 0;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    margin: 2px;
   }
 
   .header-section {
@@ -1236,13 +1269,13 @@ input:-webkit-autofill {
   }
 
   .sign {
-    transform: translateY(0);
-    margin-top: 0;
+    transform: none;
+    margin-top: 50px;
   }
 
   .login {
-    transform: translateY(0);
-    margin-top: 0;
+    transform: none;
+    margin-bottom: 30px;
   }
 
   .btn-login {
@@ -1262,6 +1295,7 @@ input:-webkit-autofill {
     flex-direction: column;
     align-items: center;
     width: 100%;
+    display: flex;
   }
 }
 .forgot-password {
@@ -1315,4 +1349,20 @@ input:-webkit-autofill {
 
 .card-name {
   font-size: 1.1rem;
+}
+@media (min-width: 420px) and (max-width: 650px) {
+  .logo,
+  .main-color {
+    margin-top: -0.5rem; /* 420px и выше */
+  }
+}
+@media (min-width: 320px) and (max-width: 420px) {
+  .logo,
+  .main-color {
+    margin-left: 20px;
+    margin-top: -0.5rem; /* 420px и выше */
+  }
+  .nav {
+    width: 60%;
+  }
 }

@@ -11,6 +11,7 @@ const forgotpassword = document.querySelector(".forgot");
 const selector = document.querySelector("#switch");
 const head = document.querySelector(".header");
 const nav = document.querySelector(".nav").getElementsByTagName("a");
+const navElements = document.querySelectorAll(".nav a");
 const logo = document.querySelector(".logo");
 const sun = document.querySelector("#sun");
 const moon = document.querySelector(".moon");
@@ -21,7 +22,7 @@ const headerbold = document.querySelector(".header-b");
 const headerButton = document.querySelector(".header-btn");
 const headerLinks = document.querySelector(".links");
 const earthSection = document.querySelector(".earth-section");
-const img = document.querySelector(".earth-img img");
+const img = document.querySelector(".earth-img");
 const earthh1 = document.querySelector(".earth-h1");
 const earthP = document.querySelector(".earth-p");
 const earthB = document.querySelector(".earth-b");
@@ -55,7 +56,7 @@ let isSignMode = false;
 
 btn.addEventListener("click", function (e) {
   e.preventDefault();
-  
+
   if (!isSignMode) {
     // Switch to Sign mode
     password.innerText = "Last Name";
@@ -71,12 +72,12 @@ btn.addEventListener("click", function (e) {
     btn.classList.add("sign");
     login.classList.add("login");
     btn.classList.add("btn-login-after");
-    
+
     // Hide forgot password
     if (forgotPasswordDiv) {
       forgotPasswordDiv.style.display = "none";
     }
-    
+
     isSignMode = true;
   }
 });
@@ -84,7 +85,7 @@ btn.addEventListener("click", function (e) {
 // Return to Login mode
 login.addEventListener("click", function (e) {
   e.preventDefault();
-  
+
   if (isSignMode) {
     password.innerText = "Password";
     password.classList.add("b");
@@ -98,12 +99,12 @@ login.addEventListener("click", function (e) {
     inputlast.name = "psw";
     btn.classList.remove("sign");
     login.classList.remove("login");
-    
+
     // Show forgot password again
     if (forgotPasswordDiv) {
       forgotPasswordDiv.style.display = "flex";
     }
-    
+
     isSignMode = false;
   }
 });
@@ -114,7 +115,7 @@ console.log(container);
 // Light/Dark mode toggle
 selector.addEventListener("click", function () {
   head.classList.toggle("header-dark");
-  
+
   // Logo toggle
   if (logo.classList.contains("logo")) {
     logo.classList.remove("logo");
@@ -123,7 +124,7 @@ selector.addEventListener("click", function () {
     logo.classList.remove("main-color");
     logo.classList.add("logo");
   }
-  
+
   // Sun/Moon toggle
   if (sun.classList.contains("sun")) {
     sun.classList.remove("sun");
@@ -134,7 +135,7 @@ selector.addEventListener("click", function () {
     moon.classList.remove("moon");
     moon.classList.add("moon-after");
   }
-  
+
   // Toggle all dark mode classes
   headerSection.classList.toggle("hs-dark");
   headerparagraph.classList.toggle("hp-dark");
@@ -162,6 +163,7 @@ selector.addEventListener("click", function () {
   card.classList.toggle("card-dark");
   cardNumber.classList.toggle("card-number-dark");
   cardName.classList.toggle("card-number-dark");
+  img.classList.toggle("earth-img-dark");
 });
 
 // Navigation Light/Dark Mode
@@ -209,4 +211,32 @@ selector.addEventListener("click", function () {
     applyCodeTwo();
     isCodeTwoActive = true;
   }
+});
+
+// Scrolling effect for header
+window.addEventListener("scroll", function () {
+  // const scrollPosition = window.scrollY;
+  if (window.scrollY > 50) {
+    headers.classList.add("header-scroll");
+  } else {
+    headers.classList.remove("header-scroll");
+  }
+});
+navElements.forEach((link) => {
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    const targetId = this.getAttribute("href").substring(1);
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      const offset = 50; // на сколько пикселей выше
+      const elementPosition = targetElement.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
+  });
 });
